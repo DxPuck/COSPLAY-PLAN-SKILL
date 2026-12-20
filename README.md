@@ -3,6 +3,8 @@
 给 AI Agent 用的 **COS 拍摄策划生成器**：把「IP + 角色 + 服装 + 档期 + 拍摄条件」转成一份**现场能照着拍**的策划案（PPTX / PDF）。
 `SKILL.md` 是给 Agent 读的指令，本 README 是给人看的说明。通用规则，**不绑定任何具体 IP / 角色 / 机型 / 场地 / 平台**。
 
+[![skills.sh](https://skills.sh/b/DxPuck/COSPLAY-PLAN-SKILL)](https://github.com/DxPuck/COSPLAY-PLAN-SKILL)
+
 ## 它能产出什么
 19 页 16:9 默认基线（组数变化页数跟着变）：封面 → 服装边界 → 官方设定 → 例图宫格 → 场地设备 → 分区与当日时间轴 → **每组两页**（例图拼版+打光要点 / 灯位俯视图+功率表+相机参数）→ 素材池 → 风险与安全。
 
@@ -25,8 +27,21 @@
 | 例图链接（或指定抓取站点）、补抓范围与数量 | 鞋跟防滑/假发耐热/易耗件×2 等风险项按清单默认列入 |
 | 武器道具状态与悬浮道具路线、COSER 体型要点、化妆师随行与换装复杂度 | 版本号自动递增、PDF 等「确认」再导、版式硬规则不问 |
 
+## 安装（agent skills 市场格式）
+```bash
+# A. skills CLI —— Claude Code / Codex / Cursor / OpenCode 等 70+ 客户端通用（需 Node ≥ 22.20）
+npx skills add DxPuck/COSPLAY-PLAN-SKILL
+#    只装这一个 skill 并指定客户端：
+npx skills add DxPuck/COSPLAY-PLAN-SKILL --skill cosplay-shoot-plan -a claude-code
+
+# B. Claude Code 插件市场（在 Claude Code 里输入）
+/plugin marketplace add DxPuck/COSPLAY-PLAN-SKILL
+/plugin install cosplay-shoot-plan@cosplay-plan
+```
+**手动装**：把 `skills/cosplay-shoot-plan/` 整个文件夹拷进你客户端的 skills 目录（目录名保持 `cosplay-shoot-plan`）。
+
 ## 使用方式
-把 `SKILL.md` 放进 Agent 的 skills 目录（按各自客户端约定，目录名 = `cosplay-shoot-plan`），对 Agent 说「帮我做一份 XX 角色 XX 服装的拍摄策划」即可触发；也可只请求「先出前期刚需清单」或「只出打光方案/灯位图」。
+对 Agent 说「帮我做一份 XX 角色 XX 服装的拍摄策划」即触发；也可只请求「先出前期刚需清单」或「只出打光方案 / 灯位图」。缺信息时 Agent 按 `SKILL.md` §0 清单开口问你，不自己发明设定。
 
 ## 生成管线（可选实现，不捆绑脚本）
 ```
@@ -41,9 +56,11 @@
 
 ## 目录
 ```
-SKILL.md      Agent 指令（问询分工 / 例图仓库 / 打光分组 / 时间轴 / 骨架 / 版式红线 / 隐性约束 / 管线 / 交付）
-README.md     本文件
-LICENSE       CC BY-NC 4.0 全文
+.claude-plugin/marketplace.json      Claude Code 插件市场清单（/plugin marketplace add 读它）
+skills/cosplay-shoot-plan/SKILL.md   Agent 指令（问询分工 / 例图仓库+浏览器自抓 / 打光分组 /
+                                     时间轴 / 19 页骨架 / 版式红线 / 隐性约束 / 管线 / 交付）
+README.md                            本文件
+LICENSE                              CC BY-NC 4.0 全文
 .gitignore
 ```
 **不含例图素材**：例图是第三方创作者作品且随角色而变，全部留在使用者本地仓库。

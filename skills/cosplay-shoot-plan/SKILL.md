@@ -1,6 +1,7 @@
 ---
 name: cosplay-shoot-plan
 description: COSPLAY 拍摄策划生成器（棚拍/外拍通用，不绑定任何具体 IP/角色/机型/场地）。输入 IP+角色+服装与拍摄条件（档期、场地、棚内灯具、道具），产出可执行的策划 PPTX/PDF：服装边界、官方设定与例图分组、每组灯位俯视图与功率表、当日时间轴与分区、素材池备选、风险安全页。所有外部素材与设定数据一律由智能体用浏览器自行抓取，抓取哪个网站由使用者指定。适用于任何角色的 COS 拍摄策划，也适用于只要清单/只要打光方案的局部请求。Use when the user asks for a cosplay photoshoot plan, 拍摄策划, 打光方案, 灯位图, 分镜表.
+license: CC-BY-NC-4.0
 ---
 
 # COSPLAY 拍摄策划 Skill（通用版）
