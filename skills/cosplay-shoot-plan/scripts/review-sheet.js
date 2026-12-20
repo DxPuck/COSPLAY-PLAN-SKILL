@@ -14,7 +14,8 @@
  *   thumbs/A001.jpg    勾选页用的缩略图
  *   sheet.html         点击勾选：保留 / 去掉 / 存疑 → 导出 user-picks.json
  *
- * 权责：本脚本**只做 A 层基础筛**（技术不合格 / 非成片 / 重复 / 商用水印 / 明显随手拍）。
+ * 权责：本脚本**只做 A 层基础筛**（技术不合格 / 重复 / 非成片 / 随手拍；语义关由 agent-screen.json 注入）。
+ *       水印与角标不作为淘汰理由（内部参考不商用），只在水印遮挡判读区时由智能体标记。
  *       内容好不好、要不要用，一律留给使用者在 sheet.html 里点。脚本不写 keep 判断。
  */
 
@@ -146,9 +147,13 @@ async function main() {
     it.noteId8 = (it.authorDir.match(/_([0-9a-f]{8})$/i) || [])[1] || '';
   }
 
-  // ---- 2.5 合并智能体看图判定（A 层第 3–8 条：非成片 / 拼版 / 过程照 / 水印 / 随手拍 / 明显非本套） ----
+  // ---- 2.5 合并智能体看图判定（A 层第 3–8 条，含 4b：非成片 / 拼版 / 裁半 / 过程照 / 水印 / 随手拍 / 明显非本套） ----
   // 脚本只能自动判技术关（尺寸/解码/重复）。语义关由智能体看 contact_N.jpg 后写成
-  // agent-screen.json：{"A068":"拼版-多图合成","A096":"静物-配饰平铺非成片"}，由本脚本合并，别手改 CSV。
+  // agent-screen.json。值必须是「英文键/中文理由」，英文键只能取下列封闭集合，统计时按英文键聚合：
+  //   not-final/非成片  puzzle/拼版  trim-half/裁半  variant/变体  bts/过程照
+  //   watermark/商用水印  snapshot/随手拍  not-this-costume/非本套  pillow/静物非成片
+  // 例：{"A068":"puzzle/拼版-多图合成","A096":"pillow/静物-配饰平铺非成片","A107":"trim-half/裁半"}
+  // 非成片与裁半的图文件都保留在磁盘上（拼版可在 B 层 keep 后进 P4），别在这里删文件。
   const extraPath = args.extra || path.join(outDir, 'agent-screen.json');
   let extraMerged = 0;
   if (fs.existsSync(extraPath)) {
