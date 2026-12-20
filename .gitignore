@@ -1,0 +1,23 @@
+﻿# 本地素材与产物（体积大 / 含第三方例图版权，不入仓库）
+node_modules/
+img*/
+refs*/
+prev/
+sheets/
+b64/
+cases/
+examples*
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.psd
+*.pptx
+*.pdf
+*.html
+_images-manifest.json
+来源清单.json
+*.log
+.DS_Store
+Thumbs.db
