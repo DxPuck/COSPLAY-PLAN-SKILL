@@ -43,22 +43,40 @@ npx skills add DxPuck/COSPLAY-PLAN-SKILL --skill cosplay-shoot-plan -a claude-co
 ## 使用方式
 对 Agent 说「帮我做一份 XX 角色 XX 服装的拍摄策划」即触发；也可只请求「先出前期刚需清单」或「只出打光方案 / 灯位图」。缺信息时 Agent 按 `SKILL.md` §0 清单开口问你，不自己发明设定。
 
+## 例图怎么走：智能体不替你挑图
+
+| 层 | 谁做 | 判什么 |
+|---|---|---|
+| **A 基础筛** | 智能体 | 只判"这张图不成立"——8 条封闭清单：技术不合格 / 重复 / 非成片 / 拼版合成 / 过程照 / 商用水印 / 明显随手拍 / 明显不是本角色本套 |
+| **B 去留判定** | **你** | 打开 `review/sheet.html` 点「保留 / 去掉 / 存疑」，默认全保留，只处理想删的，导出的 `user-picks.json` 就是唯一结论 |
+| **C 合并分组** | 智能体 | 只在你保留的图里分组、去重、执行作者多样性、归纳动作 |
+
+理由：早期版本让智能体逐张判"好不好、要不要留"，结果 120 张里 42 张没被看过、27 张既没入选也没理由。图片好不好用是拍摄者的判断，不是模型的判断。
+
+```bash
+node skills/cosplay-shoot-plan/scripts/review-sheet.js <素材目录>
+# → review/sheet.html + contact_N.jpg + thumbs/ + index.csv
+```
+
 ## 生成管线（可选实现，不捆绑脚本）
 ```
-1) 素材拼版  → 例图拼版 / 素材池（单页 ≤3 行）
-2) 设定拼版  → 官方设定 / 宫格合集
-3) 灯位图    → 每组 SVG 俯视 → PNG
-4) 组稿      → 唯一写 .pptx 的一步
-5) 复核      → 实测页数；导出每页 PNG
-6) 预览      → preview.html（base64 内嵌）
+0) 抓图       → fetch-images.js → 素材/raw + 来源清单.json
+1) 人机交接   → review-sheet.js → review/sheet.html（你勾选）→ user-picks.json
+2) 素材拼版   → 例图拼版 / 素材池（单页 ≤3 行；只取保留集）
+3) 设定拼版   → 官方设定 / 宫格合集
+4) 灯位图     → 每组 SVG 俯视 → PNG
+5) 组稿       → 唯一写 .pptx 的一步
+6) 复核       → 实测页数；导出每页 PNG
+7) 预览       → preview.html（base64 内嵌）
 ```
-脚本由使用者在自己的项目里生成（内含当次项目的数据与路径），本仓库刻意不放示例脚本，避免把某个角色的设定当成通用规则。PDF 导出在 Windows 上可用 PowerPoint COM（`SaveAs(pdf, 32)`），其它平台自选。
+拼版 / 灯位图 / 组稿 / 预览这类含当次项目数据的脚本，由使用者在自己的项目里生成，本仓库刻意不捆绑示例，避免把某个角色的设定当成通用规则；通用工具脚本（抓图、清单生成、曝光计算）已附在 `skills/cosplay-shoot-plan/scripts/`。PDF 导出在 Windows 上可用 PowerPoint COM（`SaveAs(pdf, 32)`），其它平台自选。
 
 ## 目录
 ```
 .claude-plugin/marketplace.json      Claude Code 插件市场清单（/plugin marketplace add 读它）
-skills/cosplay-shoot-plan/SKILL.md   Agent 指令（问询分工 / 例图仓库+浏览器自抓 / 打光分组 /
+skills/cosplay-shoot-plan/SKILL.md   Agent 指令（问询分工 / 例图三层权责 / 打光分组 /
                                      时间轴 / 19 页骨架 / 版式红线 / 隐性约束 / 管线 / 交付）
+skills/cosplay-shoot-plan/scripts/   fetch-images.js（抓图）· review-sheet.js（勾选页）· exposure-calc.js（曝光）
 README.md                            本文件
 LICENSE                              CC BY-NC 4.0 全文
 .gitignore
