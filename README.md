@@ -67,6 +67,10 @@ LICENSE                              CC BY-NC 4.0 全文
 
 ## 版本记录
 
+### v2.7.4（2026-12-21）— 联系方式换 noreply
+
+marketplace.json` 的 owner.email 从 Gmail 换成 GitHub noreply（369751107+DxPuck@users.noreply.github.com），并把 20 个历史提交的作者/提交者邮箱一并重写后强推。仓库仍署名 DxPuck，只是不再挂可收信的邮箱。
+
 ### v2.7.2（2026-12-21）— 脱敏
 
 把仓库里残留的项目私有痕迹换成通用表述，规则一条没动：

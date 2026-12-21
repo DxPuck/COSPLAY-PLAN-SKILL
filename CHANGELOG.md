@@ -2,6 +2,10 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.7.4] — 2026-12-21
+
+仓库元数据里的联系邮箱换成 GitHub noreply（<id>+DxPuck@users.noreply.github.com），并把全部提交历史的作者/提交者邮箱一并重写为同一地址后强推。
+
 ## [2.7.3] — 2026-12-21
 
 清掉 v2.7.2 说明文本里残留的盘符示例（改为 <工作盘>:/...）。
